@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nature 投稿图片要求 · AI4S Figure</title>
+<meta name="description" content="Nature 期刊投稿图片要求：栏宽 89 / 120–136 / 183 mm、最大高度 247 mm、分辨率、字体、格式与像素换算。" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" />
+<style>
+  :root{
+    --blue:#3b5bf6; --blue-d:#2f47c7; --blue-l:#6b85f9; --blue-xl:#93a8fb;
+    --bg:#f5f7fb; --card:#ffffff; --ink:#1c2434; --ink-2:#46506a; --muted:#7b8499;
+    --line:#e7eaf2; --line-2:#eef1f7; --soft:#f4f7ff; --soft-2:#f7f9fc;
+    --amber:#b7791f; --green:#2f9e6e; --radius:16px; --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue); text-decoration:none;}
+  a:hover{color:var(--blue-d);}
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px;}
+
+  /* ===== 顶部栏 ===== */
+  .topbar{position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--line);}
+  .topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:60px;}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; color:var(--ink); letter-spacing:.2px;}
+  .brand .logo{width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,var(--blue),var(--blue-l)); display:grid; place-items:center; color:#fff;}
+  .brand small{font-weight:500; color:var(--muted); font-size:12px; border-left:1px solid var(--line); padding-left:10px; margin-left:2px;}
+  .jselect{position:relative;}
+  .jselect button{display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 14px; font:inherit; font-weight:600; color:var(--ink); cursor:pointer; box-shadow:var(--shadow);}
+  .jselect button:hover{border-color:var(--blue-l);}
+  .jselect .menu{position:absolute; right:0; top:46px; min-width:220px; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 32px -8px rgba(16,24,40,.2); padding:6px; display:none;}
+  .jselect.open .menu{display:block;}
+  .jselect .menu a{display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:8px; color:var(--ink); font-weight:500;}
+  .jselect .menu a.active{background:var(--soft); color:var(--blue);}
+  .jselect .menu a.disabled{color:var(--muted); cursor:not-allowed; pointer-events:none;}
+  .jselect .menu .soon{font-size:11px; color:var(--muted); background:var(--soft-2); border:1px solid var(--line); padding:1px 7px; border-radius:20px;}
+
+  /* ===== Hero ===== */
+  .hero{padding:40px 0 8px;}
+  .crumb{font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:center; margin-bottom:18px;}
+  .crumb a{color:var(--muted);} .crumb a:hover{color:var(--blue);}
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:start;}
+  h1{font-size:38px; line-height:1.2; margin:0 0 14px; font-weight:900; letter-spacing:-.5px;}
+  .lead{color:var(--ink-2); font-size:16px; margin:0 0 22px;}
+  .meta{display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:20px;}
+  .pill{display:inline-flex; align-items:center; gap:7px; font-size:13px; color:var(--ink-2); background:var(--card); border:1px solid var(--line); padding:7px 13px; border-radius:999px;}
+  .btn{display:inline-flex; align-items:center; gap:7px; font-weight:600; font-size:14px; padding:9px 18px; border-radius:10px; border:1px solid var(--blue); background:var(--blue); color:#fff; cursor:pointer;}
+  .btn:hover{background:var(--blue-d); color:#fff;}
+  .btn.ghost{background:var(--card); color:var(--blue);}
+  .btn.ghost:hover{background:var(--soft);}
+
+  /* ===== 栏宽可视化 ===== */
+  .viz{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 22px 18px;}
+  .viz svg{width:100%; height:auto; display:block;}
+  .viz .legend{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:14px; padding-top:14px; border-top:1px solid var(--line-2);}
+  .viz .legend span{display:inline-flex; align-items:center; gap:7px; font-size:13px; color:var(--ink-2); font-weight:500;}
+  .dot{width:10px; height:10px; border-radius:50%;}
+  .viz .a4{text-align:center; font-size:12.5px; color:var(--muted); margin-top:10px;}
+
+  /* ===== 区块 ===== */
+  section.block{padding:30px 0 4px;}
+  .sec-title{font-size:23px; font-weight:800; margin:0 0 6px; letter-spacing:-.3px;}
+  .sec-sub{color:var(--muted); font-size:14px; margin:0 0 18px;}
+  .callout{background:var(--soft); border:1px solid #dde6ff; border-left:4px solid var(--blue); border-radius:12px; padding:18px 20px; color:var(--ink-2);}
+  .callout b.t{display:block; color:var(--blue); font-weight:700; margin-bottom:4px;}
+
+  /* ===== 表格 ===== */
+  .tablecard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
+  table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  thead th{background:var(--soft-2); text-align:left; font-weight:700; color:var(--ink-2); padding:12px 18px; font-size:13.5px; border-bottom:1px solid var(--line);}
+  tbody td{padding:14px 18px; border-bottom:1px solid var(--line-2); vertical-align:top; color:var(--ink-2);}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td.k{font-weight:700; color:var(--ink); white-space:nowrap; width:130px;}
+  td ul{margin:0; padding-left:18px;} td li{margin:2px 0;}
+  .tag{display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:6px; background:var(--soft); color:var(--blue); margin:0 2px;}
+  .na{color:var(--muted);}
+  .pxnum{font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink);}
+  td .hint{color:var(--muted); font-size:13px;}
+
+  /* ===== 注意 / 退图 ===== */
+  .notes{display:grid; gap:12px;}
+  .note{display:flex; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; color:var(--ink-2); box-shadow:var(--shadow);}
+  .note .ic{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:var(--soft); color:var(--blue); display:grid; place-items:center;}
+  .reject{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .rcard{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow);}
+  .rcard .no{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px; background:#fdecec; color:#d64545; font-weight:700; font-size:13px; margin-bottom:8px;}
+  .rcard .p{font-weight:700; color:var(--ink); margin-bottom:6px; font-size:14.5px;}
+  .rcard .fix{display:flex; gap:8px; color:var(--ink-2); font-size:14px;}
+  .rcard .fix .ic{flex:0 0 auto; color:var(--green); margin-top:3px;}
+
+  /* ===== FAQ ===== */
+  .faq{display:grid; gap:10px;}
+  details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 18px; box-shadow:var(--shadow);}
+  summary{cursor:pointer; font-weight:700; color:var(--ink); padding:12px 0; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;}
+  summary::-webkit-details-marker{display:none;}
+  summary .chev{transition:transform .2s; color:var(--muted); flex:0 0 auto;}
+  details[open] summary .chev{transform:rotate(180deg);}
+  details .ans{color:var(--ink-2); padding:0 0 14px; font-size:14.5px;}
+
+  /* ===== 其他期刊 ===== */
+  .journals{display:flex; flex-wrap:wrap; gap:10px;}
+  .jchip{display:inline-flex; align-items:center; gap:7px; padding:8px 15px; border-radius:999px; background:var(--card); border:1px solid var(--line); font-weight:600; font-size:14px; color:var(--ink);}
+  .jchip.active{background:var(--blue); border-color:var(--blue); color:#fff;}
+  .jchip.disabled{color:var(--muted); cursor:not-allowed;}
+  .jchip .lock{opacity:.7;}
+
+  /* ===== 页脚 ===== */
+  footer{margin-top:44px; border-top:1px solid var(--line); background:var(--card);}
+  footer .wrap{padding:26px 24px 34px; color:var(--muted); font-size:13px;}
+  footer .disc{max-width:760px;}
+  footer b{color:var(--ink-2);}
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr; gap:24px;}
+    .reject{grid-template-columns:1fr;}
+    h1{font-size:30px;}
+    .brand small{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部栏 ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#/nature">
+      <span class="logo" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 16l3-5 3 3 4-7"/></svg>
+      </span>
+      AI4S Figure<small>期刊投稿图片要求</small>
+    </a>
+    <div class="jselect" id="jselect">
+      <button id="jbtn" aria-haspopup="true" aria-expanded="false">
+        <span id="jbtn-name">Nature</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="menu" id="jmenu"></div>
+    </div>
+  </div>
+</div>
+
+<main id="app"></main>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap">
+    <p class="disc">
+      <b>数据与免责：</b>本页为非官方整理，依据各期刊官方作者指南逐条核对，核对日期为 <b id="foot-date">2026-11-20</b>，与出版社无关联。
+      作者指南会更新，<b>投稿前请以目标期刊当前官方作者指南为准</b>。像素按“像素 = 宽度(mm) ÷ 25.4 × dpi”向上取整计算。
+    </p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   期刊数据库：新增期刊只需在此追加一个同结构对象，
+   并在 ALL_JOURNALS 登记，路由与菜单会自动生效。
+   ========================================================= */
+const JOURNALS = {
+  nature: {
+    key:"nature", name:"Nature",
+    crumb:"Nature",
+    intro:"Nature 终稿对图片尺寸、分辨率、格式和文字的要求，栏宽按实际比例画出来，需要多少像素也替你算好了。",
+    checkedDate:"2026-11-20",
+    officialUrl:"https://research-figure-guide.nature.com/",
+    // 栏宽：固定值 min=max；区间 min<max
+    widths:[
+      {label:"单栏", min:89, max:89, color:"#3b5bf6"},
+      {label:"1.5 栏", min:120, max:136, color:"#6b85f9"},
+      {label:"双栏", min:183, max:183, color:"#93a8fb"},
+    ],
+    maxHeight:247,
+    summary:"Nature 的图宽有三种：单栏 89 mm、1.5 栏 120–136 mm、双栏 183 mm，高度最多 247 mm（整页高度）。照片类按实际使用尺寸至少 300 dpi，线稿最好保持矢量。文字用 Helvetica 或 Arial，5–7 pt；面板用 8 pt 粗体小写 a、b、c 标注。",
+    specs:[
+      {k:"图片宽度", v:'<ul><li>单栏：<b>89 mm</b></li><li>1.5 栏：<b>120–136 mm</b></li><li>双栏：<b>183 mm</b></li></ul>'},
+      {k:"最大高度", v:'<b>247 mm</b>（整页高度）。<div class="hint">初投稿建议宽 90 / 180 mm、高不超过 170 mm。</div>'},
+      {k:"分辨率（最低）", v:'照片 / 半色调 ≥ <b>300 dpi</b>；线稿保持矢量（不要把线稿和文字栅格化）。<div class="hint">官方图片指南建议导出图像时用 450 dpi 以上。</div>'},
+      {k:"文件格式", v:'<span class="tag">TIFF</span><span class="tag">PSD</span><span class="tag">AI</span><span class="tag">EPS</span><span class="tag">PDF</span><span class="tag">PS</span><div class="hint">初投稿交一个 PDF 或 Word 文件即可。</div>'},
+      {k:"颜色模式", v:'推荐 <b>RGB</b>，也接受 CMYK'},
+      {k:"字体", v:'Helvetica、Arial（无衬线）'},
+      {k:"字号", v:'<b>5–7 pt</b>；面板字母 8 pt。'},
+      {k:"最小线宽", v:'<b>0.25 pt</b>，建议 0.25–1 pt。'},
+      {k:"文件大小上限", v:'<span class="na">正文图未写明</span><div class="hint">Extended Data 图每张 ≤ 10 MB。</div>'},
+      {k:"面板字母", v:'小写 a、b、c，8 pt <b>粗体</b>，不用斜体。'},
+    ],
+    pixels:[
+      {w:"单栏 · 89 mm", d300:1052, d600:2103},
+      {w:"1.5 栏 · 120 mm", d300:1418, d600:2835},
+      {w:"1.5 栏 · 136 mm", d300:1607, d600:3213},
+      {w:"双栏 · 183 mm", d300:2162, d600:4323},
+    ],
+    pixelHint:"整页高度 247 mm 在 300 dpi 下纵向约需 2,918 px。",
+    notes:[
+      "以上是终稿要求。初投稿只需一个 PDF 或 Word 文件，官方建议宽 90 / 180 mm、高不超过 170 mm。",
+      "Extended Data 图另有限制：最大 18 × 24 cm，只能用 RGB，每个文件不超过 10 MB。",
+      "图片指南要求不要把文字栅格化或转曲，而应嵌入字体；避免使用红绿配色和彩虹色标。",
+      "线宽 0.25–1 pt；细于 0.25 pt 的线印刷出来可能看不见。",
+    ],
+    rejects:[
+      {p:"照片、显微图在印刷尺寸下不到 300 dpi，出来全是马赛克。", f:"先看像素：89 mm 宽按 300 dpi 至少要 1,052 像素。像素够只改 dpi 数值即可；不够就从原始数据重新导出——插值放大不会增加细节。"},
+      {p:"随手画的尺寸，缩到 89 或 183 mm 后文字小于 5 pt。", f:"把画布改成正好的栏宽（毫米），再确认最小的文字仍不小于 5 pt。"},
+      {p:"交了排版用不了的格式（截图 PNG、ChemDraw、SigmaPlot 文件）。", f:"位图交 TIFF（或分层 PSD），矢量图交 AI、EPS 或 PDF。"},
+      {p:"印厂或合作者要 CMYK 版本，转完颜色变了。", f:"Nature 推荐 RGB，但也接受 CMYK。确实需要时只转一次，并与 RGB 原图并排对比后再交。"},
+      {p:"Extended Data 图超过 10 MB。", f:"给 TIFF 加无损的 LZW 压缩，不要靠缩小图片来减体积。"},
+    ],
+    faqs:[
+      {q:"Nature 的图应该做多大？", a:"单栏宽 89 mm，1.5 栏 120–136 mm，双栏 183 mm。整页高 247 mm，图做到这么高时要给图注留位置。"},
+      {q:"Nature 对图片分辨率有什么要求？", a:"所有照片类图片在最大使用尺寸下至少 300 dpi。官方图片指南建议导出图像时用 450 dpi 以上；线稿应该交矢量，不要栅格化。"},
+      {q:"Nature 图里用什么字体、多大字号？", a:"用无衬线字体，首选 Helvetica 或 Arial。最终尺寸下文字 5–7 pt，面板字母 8 pt 粗体、正体、小写（a、b、c）。"},
+      {q:"Nature 接受 CMYK 图片吗？", a:"接受。彩图可以是 RGB（推荐）或 CMYK。Extended Data 图必须是 RGB。"},
+      {q:"初投稿需要高分辨率图片吗？", a:"不需要。Nature 明确说初投稿不需要高分辨率图片文件，交一个嵌好图的 PDF 或 Word 文件即可。"},
+    ],
+  },
+};
+
+/* 登记顺序；available=false 的为“即将上线”占位 */
+const ALL_JOURNALS = [
+  {key:"nature", label:"Nature", available:true},
+  {key:"science", label:"Science", available:false},
+  {key:"cell", label:"Cell", available:false},
+  {key:"pnas", label:"PNAS", available:false},
+  {key:"ieee", label:"IEEE", available:false},
+  {key:"elsevier", label:"Elsevier", available:false},
+  {key:"springer", label:"Springer", available:false},
+  {key:"wiley", label:"Wiley", available:false},
+  {key:"plos", label:"PLOS", available:false},
+  {key:"frontiers", label:"Frontiers", available:false},
+  {key:"mdpi", label:"MDPI", available:false},
+  {key:"acs", label:"ACS", available:false},
+];
+
+/* ---------- 小图标（内联 SVG） ---------- */
+const ICON = {
+  calendar:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  external:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+  check:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+  info:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  lock:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  chev:'<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+};
+
+/* ---------- 栏宽可视化 SVG（按 mm 精确比例） ---------- */
+function widthViz(j){
+  const scale=1.35, gap=18, padX=14, padTop=34, padBottom=18;
+  const H=j.maxHeight*scale;
+  const blocks=j.widths.map(w=>{
+    const wmin=w.min*scale, wmax=w.max*scale;
+    return {...w, wmin, wmax};
+  });
+  const totalW=blocks.reduce((s,b)=>s+b.wmax,0)+gap*(blocks.length-1);
+  const vbW=totalW+padX*2+44, vbH=H+padTop+padBottom;
+  let svg=`<svg viewBox="0 0 ${vbW.toFixed(1)} ${vbH.toFixed(1)}" role="img" aria-label="${j.name} 栏宽比例示意">`;
+  // 高度标注（左侧双向箭头）
+  const ax=padX+10, y0=padTop, y1=padTop+H;
+  svg+=`<line x1="${ax}" y1="${y0}" x2="${ax}" y2="${y1}" stroke="#9aa3b8" stroke-width="1.4"/>
+        <path d="M${ax-4} ${y0+5}l4-5 4 5M${ax-4} ${y1-5}l4 5 4-5" stroke="#9aa3b8" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="${ax-6}" y="${(y0+y1)/2}" fill="#7b8499" font-size="12" text-anchor="middle" transform="rotate(-90 ${ax-6} ${(y0+y1)/2})">↕ ${j.maxHeight} mm</text>`;
+  let x=padX+34;
+  blocks.forEach(b=>{
+    const bx=x, bw=b.wmax;
+    const range=b.min!==b.max;
+    svg+=`<rect x="${bx.toFixed(1)}" y="${y0}" width="${bw.toFixed(1)}" height="${H.toFixed(1)}" rx="6" fill="${b.color}"/>`;
+    if(range){
+      const lx=bx+b.wmin;
+      svg+=`<line x1="${lx.toFixed(1)}" y1="${y0+6}" x2="${lx.toFixed(1)}" y2="${y1-6}" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 4" opacity=".85"/>`;
+    }
+    const label=range?`${b.min}–${b.max} mm`:`${b.min} mm`;
+    svg+=`<text x="${(bx+bw/2).toFixed(1)}" y="${y0-12}" fill="#46506a" font-size="12.5" font-weight="700" text-anchor="middle">${label}</text>`;
+    x+=bw+gap;
+  });
+  svg+=`</svg>`;
+  const legend=j.widths.map(w=>`<span><i class="dot" style="background:${w.color}"></i>${w.label} · ${w.min===w.max?w.min+' mm':w.min+'–'+w.max+' mm'}</span>`).join("");
+  return `<div class="viz">${svg}
+    <div class="legend">${legend}</div>
+    <div class="a4">A4 纸 210 × 297 mm · 整页图高 ${j.maxHeight} mm</div>
+  </div>`;
+}
+
+/* ---------- 主渲染 ---------- */
+function render(key){
+  const j=JOURNALS[key];
+  if(!j){ location.hash="#/nature"; return; }
+  document.title=`${j.name} 投稿图片要求 · AI4S Figure`;
+  document.getElementById("jbtn-name").textContent=j.name;
+
+  const specRows=j.specs.map(s=>`<tr><td class="k">${s.k}</td><td>${s.v}</td></tr>`).join("");
+  const pxRows=j.pixels.map(p=>`<tr><td class="k">${p.w}</td><td class="pxnum">${p.d300.toLocaleString()} px</td><td class="pxnum">${p.d600.toLocaleString()} px</td></tr>`).join("");
+  const notes=j.notes.map(n=>`<div class="note"><span class="ic">${ICON.info}</span><div>${n}</div></div>`).join("");
+  const rejects=j.rejects.map((r,i)=>`<div class="rcard"><span class="no">${i+1}</span><div class="p">${r.p}</div><div class="fix"><span class="ic">${ICON.check}</span><div>${r.f}</div></div></div>`).join("");
+  const faqs=j.faqs.map(f=>`<details><summary>${f.q}${ICON.chev}</summary><div class="ans">${f.a}</div></details>`).join("");
+  const chips=ALL_JOURNALS.map(a=>{
+    if(a.available) return `<a class="jchip ${a.key===key?'active':''}" href="#/${a.key}">${a.label}</a>`;
+    return `<span class="jchip disabled">${a.lock?ICON.lock:''}${a.label}<span class="lock">${ICON.lock}</span></span>`;
+  }).join("");
+
+  document.getElementById("app").innerHTML=`
+  <div class="wrap">
+    <div class="hero">
+      <div class="crumb"><a href="#/${key}">期刊投稿图片要求</a><span>/</span><span>${j.crumb}</span></div>
+      <div class="hero-grid">
+        <div>
+          <h1>${j.name} 投稿图片要求</h1>
+          <p class="lead">${j.intro}</p>
+          <div class="meta">
+            <span class="pill">${ICON.calendar}已于 ${j.checkedDate} 对照官方作者指南核对</span>
+          </div>
+          <a class="btn" href="${j.officialUrl}" target="_blank" rel="noopener">官方指南 ${ICON.external}</a>
+        </div>
+        ${widthViz(j)}
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="callout"><b class="t">一句话总结</b>${j.summary}</div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec-title">图片规格</h2>
+      <p class="sec-sub">每一项都来自官方作者指南。“未写明”表示官方指南没有给出。</p>
+      <div class="tablecard"><table>
+        <thead><tr><th>项目</th><th>要求</th></tr></thead>
+        <tbody>${specRows}</tbody>
+      </table></div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec-title">每个宽度需要多少像素</h2>
+      <p class="sec-sub">像素 = 宽度（mm）÷ 25.4 × dpi，向上取整。按要放的栏宽，导出时横向至少要有这么多像素。</p>
+      <div class="tablecard"><table>
+        <thead><tr><th>宽度</th><th>300 dpi</th><th>600 dpi</th></tr></thead>
+        <tbody>${pxRows}</tbody>
+      </table></div>
+      <p class="sec-sub" style="margin-top:10px">${j.pixelHint}</p>
+    </section>
+
+    <section class="block">
+      <h2 class="sec-title">需要注意</h2>
+      <div class="notes">${notes}</div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec-title">常见退图原因和改法</h2>
+      <p class="sec-sub">对照自查，提前规避最容易被退回的问题。</p>
+      <div class="reject">${rejects}</div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec-title">常见问题</h2>
+      <div class="faq">${faqs}</div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec-title">其他期刊</h2>
+      <p class="sec-sub">更多期刊要求正在陆续上线。</p>
+      <div class="journals">${chips}</div>
+    </section>
+  </div>`;
+  window.scrollTo({top:0});
+}
+
+/* ---------- 顶部下拉菜单 ---------- */
+function buildMenu(active){
+  document.getElementById("jmenu").innerHTML=ALL_JOURNALS.map(a=>{
+    if(a.available) return `<a class="${a.key===active?'active':''}" href="#/${a.key}">${a.label}</a>`;
+    return `<a class="disabled">${a.label}<span class="soon">即将上线</span></a>`;
+  }).join("");
+}
+const jsel=document.getElementById("jselect");
+document.getElementById("jbtn").addEventListener("click",e=>{
+  e.stopPropagation();
+  const open=jsel.classList.toggle("open");
+  document.getElementById("jbtn").setAttribute("aria-expanded",open);
+});
+document.addEventListener("click",()=>{jsel.classList.remove("open");document.getElementById("jbtn").setAttribute("aria-expanded",false);});
+
+/* ---------- hash 路由 ---------- */
+function route(){
+  const key=(location.hash.replace("#/","")||"nature").toLowerCase();
+  const k=JOURNALS[key]?key:"nature";
+  buildMenu(k); render(k);
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
