@@ -83,24 +83,27 @@
   td .hint{color:var(--muted); font-size:13px;}
 
   /* ===== 注意 / 退图 ===== */
-  .notes{display:grid; gap:12px;}
+  .notes{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
   .note{display:flex; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; color:var(--ink-2); box-shadow:var(--shadow);}
   .note .ic{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:var(--soft); color:var(--blue); display:grid; place-items:center;}
-  .reject{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
-  .rcard{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow);}
-  .rcard .no{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px; background:#fdecec; color:#d64545; font-weight:700; font-size:13px; margin-bottom:8px;}
-  .rcard .p{font-weight:700; color:var(--ink); margin-bottom:6px; font-size:14.5px;}
-  .rcard .fix{display:flex; gap:8px; color:var(--ink-2); font-size:14px;}
-  .rcard .fix .ic{flex:0 0 auto; color:var(--green); margin-top:3px;}
+  .reject{display:grid; gap:12px;}
+  .rcard{display:flex; gap:14px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow);}
+  .rcard .no{flex:0 0 auto; display:grid; place-items:center; width:26px; height:26px; border-radius:8px; background:#fdecec; color:#d64545; font-weight:700; font-size:13px;}
+  .rcard-body{display:grid; grid-template-columns:1fr 1fr; gap:22px; flex:1; min-width:0;}
+  .rlabel{display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:6px; margin-bottom:8px;}
+  .rlabel.prob{background:#fdecec; color:#d64545;}
+  .rlabel.fix{background:#e6f6ee; color:#2f9e6e;}
+  .rcol p{margin:0; color:var(--ink-2); font-size:14px;}
 
-  /* ===== FAQ ===== */
-  .faq{display:grid; gap:10px;}
-  details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 18px; box-shadow:var(--shadow);}
-  summary{cursor:pointer; font-weight:700; color:var(--ink); padding:12px 0; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;}
+  /* ===== FAQ（统一容器，内部分隔线） ===== */
+  .faq-wrap{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
+  details{padding:4px 20px;}
+  details+details{border-top:1px solid var(--line-2);}
+  summary{cursor:pointer; font-weight:700; color:var(--ink); padding:13px 0; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;}
   summary::-webkit-details-marker{display:none;}
   summary .chev{transition:transform .2s; color:var(--muted); flex:0 0 auto;}
   details[open] summary .chev{transform:rotate(180deg);}
-  details .ans{color:var(--ink-2); padding:0 0 14px; font-size:14.5px;}
+  details .ans{color:var(--ink-2); padding:0 0 15px; font-size:14.5px;}
 
   /* ===== 其他期刊 ===== */
   .journals{display:flex; flex-wrap:wrap; gap:10px;}
@@ -117,7 +120,8 @@
 
   @media (max-width:820px){
     .hero-grid{grid-template-columns:1fr; gap:24px;}
-    .reject{grid-template-columns:1fr;}
+    .notes{grid-template-columns:1fr;}
+    .rcard-body{grid-template-columns:1fr; gap:14px;}
     h1{font-size:30px;}
     .brand small{display:none;}
   }
@@ -244,36 +248,40 @@ const ICON = {
   chev:'<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
 };
 
-/* ---------- 栏宽可视化 SVG（按 mm 精确比例） ---------- */
+/* ---------- 栏宽可视化：块画在 A4 纸框内，标注内置 ---------- */
 function widthViz(j){
-  const scale=1.35, gap=18, padX=14, padTop=34, padBottom=18;
-  const H=j.maxHeight*scale;
-  const blocks=j.widths.map(w=>{
-    const wmin=w.min*scale, wmax=w.max*scale;
-    return {...w, wmin, wmax};
-  });
-  const totalW=blocks.reduce((s,b)=>s+b.wmax,0)+gap*(blocks.length-1);
-  const vbW=totalW+padX*2+44, vbH=H+padTop+padBottom;
-  let svg=`<svg viewBox="0 0 ${vbW.toFixed(1)} ${vbH.toFixed(1)}" role="img" aria-label="${j.name} 栏宽比例示意">`;
-  // 高度标注（左侧双向箭头）
-  const ax=padX+10, y0=padTop, y1=padTop+H;
-  svg+=`<line x1="${ax}" y1="${y0}" x2="${ax}" y2="${y1}" stroke="#9aa3b8" stroke-width="1.4"/>
-        <path d="M${ax-4} ${y0+5}l4-5 4 5M${ax-4} ${y1-5}l4 5 4-5" stroke="#9aa3b8" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="${ax-6}" y="${(y0+y1)/2}" fill="#7b8499" font-size="12" text-anchor="middle" transform="rotate(-90 ${ax-6} ${(y0+y1)/2})">↕ ${j.maxHeight} mm</text>`;
-  let x=padX+34;
-  blocks.forEach(b=>{
-    const bx=x, bw=b.wmax;
-    const range=b.min!==b.max;
-    svg+=`<rect x="${bx.toFixed(1)}" y="${y0}" width="${bw.toFixed(1)}" height="${H.toFixed(1)}" rx="6" fill="${b.color}"/>`;
-    if(range){
-      const lx=bx+b.wmin;
-      svg+=`<line x1="${lx.toFixed(1)}" y1="${y0+6}" x2="${lx.toFixed(1)}" y2="${y1-6}" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 4" opacity=".85"/>`;
+  // 以 A4 mm 为坐标单位，1 单位 = 1mm
+  const PW=210, PH=297;
+  const marginX=12, top=20, bottom=30, gap=4;
+  const innerW=PW-marginX*2;                       // 纸内可用宽 186
+  const blockH=j.maxHeight;                        // 247 真实高度
+  const totalMax=j.widths.reduce((s,w)=>s+w.max,0);
+  const avail=innerW-gap*(j.widths.length-1);
+
+  let bx=marginX, inner='';
+  j.widths.forEach(w=>{
+    const bw=avail*w.max/totalMax;
+    inner+=`<rect x="${bx.toFixed(2)}" y="${top}" width="${bw.toFixed(2)}" height="${blockH}" rx="2" fill="${w.color}"/>`;
+    if(w.min!==w.max){
+      const lx=bx+bw*(w.min/w.max);
+      inner+=`<line x1="${lx.toFixed(2)}" y1="${top+5}" x2="${lx.toFixed(2)}" y2="${top+blockH-5}" stroke="#fff" stroke-width=".9" stroke-dasharray="3 3" opacity=".9"/>`;
     }
-    const label=range?`${b.min}–${b.max} mm`:`${b.min} mm`;
-    svg+=`<text x="${(bx+bw/2).toFixed(1)}" y="${y0-12}" fill="#46506a" font-size="12.5" font-weight="700" text-anchor="middle">${label}</text>`;
-    x+=bw+gap;
+    const label=w.min===w.max?`${w.min} mm`:`${w.min}–${w.max} mm`;
+    const fs=bw<60?6.2:7;
+    inner+=`<text x="${(bx+bw/2).toFixed(2)}" y="${top+10.5}" fill="#fff" font-size="${fs}" font-weight="700" text-anchor="middle">${label}</text>`;
+    bx+=bw+gap;
   });
-  svg+=`</svg>`;
+  // 高度标注：第一个块内左下角
+  inner+=`<text x="${marginX+2.5}" y="${top+blockH-6}" fill="#fff" font-size="6.2" font-weight="700">${j.maxHeight} mm</text>`;
+
+  const svg=`<svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${j.name} 栏宽相对 A4 比例示意">
+    <defs><filter id="paperShadow" x="-12%" y="-6%" width="124%" height="116%">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="2" flood-color="#0f1830" flood-opacity=".14"/>
+    </filter></defs>
+    <rect x="2" y="2" width="${PW-4}" height="${PH-4}" rx="3" fill="#fff" stroke="#d9dee9" stroke-width=".8" filter="url(#paperShadow)"/>
+    ${inner}
+  </svg>`;
+
   const legend=j.widths.map(w=>`<span><i class="dot" style="background:${w.color}"></i>${w.label} · ${w.min===w.max?w.min+' mm':w.min+'–'+w.max+' mm'}</span>`).join("");
   return `<div class="viz">${svg}
     <div class="legend">${legend}</div>
@@ -291,7 +299,7 @@ function render(key){
   const specRows=j.specs.map(s=>`<tr><td class="k">${s.k}</td><td>${s.v}</td></tr>`).join("");
   const pxRows=j.pixels.map(p=>`<tr><td class="k">${p.w}</td><td class="pxnum">${p.d300.toLocaleString()} px</td><td class="pxnum">${p.d600.toLocaleString()} px</td></tr>`).join("");
   const notes=j.notes.map(n=>`<div class="note"><span class="ic">${ICON.info}</span><div>${n}</div></div>`).join("");
-  const rejects=j.rejects.map((r,i)=>`<div class="rcard"><span class="no">${i+1}</span><div class="p">${r.p}</div><div class="fix"><span class="ic">${ICON.check}</span><div>${r.f}</div></div></div>`).join("");
+  const rejects=j.rejects.map((r,i)=>`<div class="rcard"><span class="no">${i+1}</span><div class="rcard-body"><div class="rcol"><span class="rlabel prob">问题</span><p>${r.p}</p></div><div class="rcol"><span class="rlabel fix">改法</span><p>${r.f}</p></div></div></div>`).join("");
   const faqs=j.faqs.map(f=>`<details><summary>${f.q}${ICON.chev}</summary><div class="ans">${f.a}</div></details>`).join("");
   const chips=ALL_JOURNALS.map(a=>{
     if(a.available) return `<a class="jchip ${a.key===key?'active':''}" href="#/${a.key}">${a.label}</a>`;
@@ -351,7 +359,7 @@ function render(key){
 
     <section class="block">
       <h2 class="sec-title">常见问题</h2>
-      <div class="faq">${faqs}</div>
+      <div class="faq-wrap">${faqs}</div>
     </section>
 
     <section class="block">
