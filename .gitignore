@@ -7,3 +7,7 @@ _build/*.bak
 _build/shots_b64.json
 _build/dom.tmp.html
 _build/capture_*.js
+_build/*.py
+_build/*.ps1
+_build/*.html
+_build/*.json
