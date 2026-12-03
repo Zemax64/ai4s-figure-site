@@ -82,39 +82,59 @@
   .pxnum{font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink);}
   td .hint{color:var(--muted); font-size:13px;}
 
-  /* ===== 需要注意：语义化 Bento ===== */
-  .notes{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  /* ===== 需要注意：4 等宽卡片（图标置顶） ===== */
+  .notes{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
   .note{
-    position:relative; display:flex; gap:14px; align-items:flex-start;
+    position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:13px;
     background:var(--card); border:1px solid var(--line); border-radius:16px;
-    padding:18px 20px; box-shadow:var(--shadow); overflow:hidden;
+    padding:20px 18px; box-shadow:var(--shadow);
     transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
   }
-  .note.wide{grid-column:1 / -1;}
   .note:hover{transform:translateY(-2px); border-color:var(--tone-l); box-shadow:0 2px 4px rgba(16,24,40,.05),0 16px 34px -16px rgba(16,24,40,.22);}
   .note .ic{
-    flex:0 0 auto; width:40px; height:40px; border-radius:12px;
+    flex:0 0 auto; width:42px; height:42px; border-radius:12px;
     display:grid; place-items:center;
     background:var(--tone-bg); color:var(--tone); box-shadow:inset 0 0 0 1px var(--tone-bd);
   }
-  .note .nt{flex:1; min-width:0;}
-  .note .nt b{display:block; font-size:15px; font-weight:700; color:var(--ink); margin-bottom:3px; letter-spacing:-.1px;}
-  .note .nt p{margin:0; color:var(--ink-2); font-size:13.5px; line-height:1.65;}
+  .note .nt{min-width:0;}
+  .note .nt b{display:block; font-size:15px; font-weight:700; color:var(--ink); margin-bottom:5px; letter-spacing:-.1px;}
+  .note .nt p{margin:0; color:var(--ink-2); font-size:13px; line-height:1.65;}
   .note.t-blue{--tone:#3b5bf6; --tone-l:#93a8fb; --tone-bg:#eef2ff; --tone-bd:#dde6ff;}
   .note.t-violet{--tone:#7c5cf0; --tone-l:#b3a0f8; --tone-bg:#f3efff; --tone-bd:#e4dcff;}
   .note.t-cyan{--tone:#0e9fb8; --tone-l:#7fd0e0; --tone-bg:#e8f8fb; --tone-bd:#d2eef4;}
   .note.t-amber{--tone:#c08a1e; --tone-l:#e6c878; --tone-bg:#fdf6e6; --tone-bd:#f3e4c2;}
 
-  /* ===== 退图原因：时间线 + 问题→改法连接 ===== */
-  .reject{position:relative; display:grid; gap:16px;}
-  .reject::before{content:""; position:absolute; left:19px; top:22px; bottom:22px; width:2px; background:linear-gradient(var(--line),var(--line-2));}
-  .rcard{position:relative; display:flex; gap:16px; align-items:flex-start;}
-  .rcard .no{
-    position:relative; z-index:1; flex:0 0 auto; width:40px; height:40px; border-radius:50%;
-    display:grid; place-items:center; font-weight:800; font-size:15px;
-    background:#fff; color:#d64545; border:2px solid #f0c4c4; box-shadow:0 0 0 5px var(--bg);
+  /* ===== 退图原因：互动式轮播（问题/改法沿用原配色） ===== */
+  .car-box{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    box-shadow:var(--shadow); padding:20px 20px 18px;
+    display:flex; flex-direction:column;
   }
-  .rcard-inner{flex:1; min-width:0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; box-shadow:var(--shadow);}
+  .car-main{display:flex; align-items:center; gap:12px;}
+  .car-stage{flex:1; min-width:0;}
+  .car-slide{display:none;}
+  .car-slide.active{display:block; animation:carFade .28s ease;}
+  @keyframes carFade{from{opacity:0; transform:translateX(12px);} to{opacity:1; transform:translateX(0);}}
+  .car-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .car-no{
+    width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+    font-weight:800; font-size:14px; color:#d64545; background:#fff; border:2px solid #f0c4c4;
+  }
+  .car-count{font-size:13px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:.6px;}
+  .car-nav{
+    flex:0 0 auto; width:40px; height:40px; border-radius:50%;
+    display:grid; place-items:center; cursor:pointer;
+    background:var(--card); color:var(--ink-2); border:1px solid var(--line);
+    box-shadow:var(--shadow); transition:all .16s ease;
+  }
+  .car-nav:hover{background:var(--blue); border-color:var(--blue); color:#fff;}
+  .car-nav svg{width:18px; height:18px;}
+  .car-dots{display:flex; justify-content:center; gap:8px; margin-top:16px;}
+  .car-dot{
+    width:8px; height:8px; border-radius:99px; border:none; padding:0; cursor:pointer;
+    background:var(--line); transition:all .2s ease;
+  }
+  .car-dot.active{width:22px; background:var(--blue);}
   .rcard-body{display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:stretch;}
   .rcol{border:1px solid var(--line-2); border-radius:12px; padding:13px 15px;}
   .rcol.prob{background:#fdf3f3; border-color:#f3dcdc;}
@@ -137,84 +157,36 @@
   details[open] summary .chev{transform:rotate(180deg);}
   details .ans{color:var(--ink-2); padding:0 0 15px; font-size:14.5px;}
 
-  /* ===== 图注写法 ===== */
-  .lg-bar{background:var(--soft); border:1px solid #dde6ff; border-radius:12px; padding:14px 18px; color:var(--ink-2); font-size:14px; margin-bottom:14px;}
-  .lg-bar b{color:var(--blue);}
-  .lg-steps{display:grid; gap:10px;}
-  .lg-step{display:flex; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:var(--shadow);}
-  .lg-step .n{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:var(--blue); color:#fff; display:grid; place-items:center; font-weight:700; font-size:13px;}
-  .lg-step .tx b{display:block; color:var(--ink); margin-bottom:2px;}
-  .lg-step .tx div{color:var(--ink-2); font-size:14px;}
-  .lg-example{margin-top:14px; background:var(--soft-2); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:12px; padding:14px 18px;}
-  .lg-example .lab{font-size:12px; font-weight:700; color:var(--blue); margin-bottom:6px; display:block; letter-spacing:.3px;}
-  .lg-example p{margin:0; color:var(--ink-2); font-size:13.5px; line-height:1.75;}
-  .lg-nomethod{margin-top:12px; font-size:13px; color:var(--amber); display:flex; gap:7px; align-items:flex-start;}
-
-  /* ===== 图片完整性 ===== */
-  .int-principle{background:#fff8ec; border:1px solid #f0e2c4; border-left:4px solid var(--amber); border-radius:12px; padding:14px 18px; color:var(--ink-2); font-size:14px; margin-bottom:14px;}
-  .int-principle b{color:var(--amber);}
-  .int-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
-  .int-col{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow);}
-  .int-col h4{margin:0 0 12px; font-size:14.5px; display:flex; gap:9px; align-items:center;}
-  .int-col h4 .ic{width:24px; height:24px; border-radius:7px; display:grid; place-items:center; color:#fff; font-size:13px; font-weight:800;}
-  .int-col.allow h4{color:var(--green);} .int-col.allow h4 .ic{background:var(--green);}
-  .int-col.deny h4{color:#d64545;} .int-col.deny h4 .ic{background:#d64545;}
-  .int-col ul{margin:0; padding:0; list-style:none; display:grid; gap:11px;}
-  .int-col li{position:relative; padding-left:6px; color:var(--ink-2); font-size:13.5px; line-height:1.6;}
-  .int-extra{margin-top:14px; background:var(--soft-2); border:1px solid var(--line); border-radius:12px; padding:13px 18px; color:var(--ink-2); font-size:13.5px;}
-
-  /* ===== 统计规范 ===== */
-  .stat-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;}
-  .stat-card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:15px 16px; box-shadow:var(--shadow);}
-  .stat-card b{display:block; color:var(--blue); margin-bottom:6px; font-size:14.5px;}
-  .stat-card p{margin:0; color:var(--ink-2); font-size:13.5px; line-height:1.6;}
-
-  /* ===== 自检清单 ===== */
-  .check-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
-  .check-head{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 20px 14px;}
-  .check-head .ct{font-weight:800; font-size:16px;}
-  .check-head .meta-r{display:flex; align-items:center; gap:14px;}
-  .check-count{font-size:13px; color:var(--muted); font-weight:600; white-space:nowrap;}
-  .check-reset{font:inherit; font-size:12.5px; font-weight:600; color:var(--blue); background:var(--soft); border:1px solid #dde6ff; border-radius:8px; padding:5px 12px; cursor:pointer;}
-  .check-reset:hover{background:#e7eeff;}
-  .check-progress{height:6px; background:var(--line-2); margin:0 20px; border-radius:99px; overflow:hidden;}
-  .check-progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--blue),var(--blue-l)); border-radius:99px; transition:width .3s ease;}
-  .check-list{padding:10px 12px 12px; display:grid;}
-  .check-item{display:flex; gap:12px; align-items:flex-start; padding:10px 10px; border-radius:10px; cursor:pointer;}
-  .check-item:hover{background:var(--soft-2);}
-  .check-box{flex:0 0 auto; width:20px; height:20px; border-radius:6px; border:1.5px solid #c3cad9; display:grid; place-items:center; margin-top:2px; transition:all .15s;}
-  .check-box svg{opacity:0; transition:opacity .15s;}
-  .check-item.done .check-box{background:var(--blue); border-color:var(--blue);}
-  .check-item.done .check-box svg{opacity:1;}
-  .check-item .txt{color:var(--ink-2); font-size:14px; line-height:1.55;}
-  .check-item.done .txt{color:var(--muted);}
-  .check-finish{display:none; margin:0 20px 16px; background:#e6f6ee; border:1px solid #c4e8d8; color:var(--green); font-weight:700; font-size:13.5px; border-radius:10px; padding:11px 15px;}
-  .check-finish.show{display:block;}
-
-  /* ===== 其他期刊 ===== */
-  .journals{display:flex; flex-wrap:wrap; gap:10px;}
-  .jchip{display:inline-flex; align-items:center; gap:7px; padding:8px 15px; border-radius:999px; background:var(--card); border:1px solid var(--line); font-weight:600; font-size:14px; color:var(--ink);}
-  .jchip.active{background:var(--blue); border-color:var(--blue); color:#fff;}
-  .jchip.disabled{color:var(--muted); cursor:not-allowed;}
-  .jchip .lock{opacity:.7;}
-
-  /* ===== 页脚 ===== */
-  footer{margin-top:44px; border-top:1px solid var(--line); background:var(--card);}
-  footer .wrap{padding:26px 24px 34px; color:var(--muted); font-size:13px;}
-  footer .disc{max-width:760px;}
+  /* ===== 页脚：多列期刊导航 + 免责 ===== */
+  footer{margin-top:48px; border-top:1px solid var(--line); background:var(--card);}
+  footer .wrap{padding:34px 24px 36px; color:var(--muted); font-size:13px;}
   footer b{color:var(--ink-2);}
+  .foot-grid{display:grid; grid-template-columns:.9fr 2.1fr; gap:40px; align-items:start;}
+  .foot-brand .flogo{display:flex; align-items:center; gap:9px; font-weight:800; font-size:16px; color:var(--ink); margin-bottom:10px;}
+  .foot-brand .flogo .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--blue-l));display:grid;place-items:center;color:#fff;}
+  .foot-brand p{margin:0; color:var(--muted); font-size:13px; line-height:1.7; max-width:280px;}
+  .foot-col h4{margin:0 0 14px; font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:.2px;}
+  .foot-links{display:grid; grid-template-columns:repeat(4,1fr); gap:12px 16px;}
+  .foot-links a, .foot-links span.off{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:500; color:var(--ink-2);}
+  .foot-links a:hover{color:var(--blue);}
+  .foot-links span.off{color:var(--muted); cursor:not-allowed;}
+  .foot-links svg{opacity:.7;}
+  .foot-bottom{margin-top:30px; padding-top:22px; border-top:1px solid var(--line-2);}
+  footer .disc{max-width:760px; margin:0;}
 
   @media (max-width:820px){
     .hero-grid{grid-template-columns:1fr; gap:24px;}
-    .notes{grid-template-columns:1fr;}
-    .note.wide{grid-column:auto;}
+    .notes{grid-template-columns:1fr 1fr;}
     .rcard-body{grid-template-columns:1fr; gap:14px;}
     .rlink{transform:rotate(90deg); padding:1px 0;}
-    .int-grid{grid-template-columns:1fr;}
-    .stat-grid{grid-template-columns:1fr;}
-    .check-head{flex-wrap:wrap;}
+    .foot-grid{grid-template-columns:1fr; gap:24px;}
+    .foot-links{grid-template-columns:repeat(3,1fr);}
     h1{font-size:30px;}
     .brand small{display:none;}
+  }
+  @media (max-width:480px){
+    .notes{grid-template-columns:1fr;}
+    .foot-links{grid-template-columns:1fr 1fr;}
   }
 </style>
 </head>
@@ -244,10 +216,27 @@
 <!-- ===== 页脚 ===== -->
 <footer>
   <div class="wrap">
-    <p class="disc">
-      <b>数据与免责：</b>本页为非官方整理，依据各期刊官方作者指南逐条核对，核对日期为 <b id="foot-date">2026-11-20</b>，与出版社无关联。
-      作者指南会更新，<b>投稿前请以目标期刊当前官方作者指南为准</b>。像素按“像素 = 宽度(mm) ÷ 25.4 × dpi”向上取整计算。
-    </p>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="flogo">
+          <span class="logo" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 16l3-5 3 3 4-7"/></svg>
+          </span>
+          AI4S Figure
+        </div>
+        <p>科研论文投稿图片要求速查，按各期刊官方作者指南逐条核对，像素替你算好。</p>
+      </div>
+      <div class="foot-col">
+        <h4>期刊导航</h4>
+        <div class="foot-links" id="foot-links"></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="disc">
+        <b>数据与免责：</b>本页为非官方整理，依据各期刊官方作者指南逐条核对，核对日期为 <b id="foot-date">2026-11-20</b>，与出版社无关联。
+        作者指南会更新，<b>投稿前请以目标期刊当前官方作者指南为准</b>。像素按“像素 = 宽度(mm) ÷ 25.4 × dpi”向上取整计算。
+      </p>
+    </div>
   </div>
 </footer>
 
@@ -291,10 +280,10 @@ const JOURNALS = {
     ],
     pixelHint:"整页高度 247 mm 在 300 dpi 下纵向约需 2,918 px。",
     notes:[
-      {icon:"layers", tone:"blue", wide:true, title:"初投稿 vs 终稿", body:"以上是终稿要求。初投稿只需一个 PDF 或 Word 文件，官方建议宽 90 / 180 mm、高不超过 170 mm。"},
+      {icon:"layers", tone:"blue", title:"初投稿 vs 终稿", body:"以上是终稿要求。初投稿只需一个 PDF 或 Word 文件，官方建议宽 90 / 180 mm、高不超过 170 mm。"},
       {icon:"frame", tone:"violet", title:"Extended Data 限制", body:"最大 18 × 24 cm，只能用 RGB，每个文件不超过 10 MB。"},
       {icon:"type", tone:"cyan", title:"字体嵌入与配色", body:"不要把文字栅格化或转曲，而应嵌入字体；避免使用红绿配色和彩虹色标。"},
-      {icon:"pen", tone:"amber", wide:true, title:"最小线宽", body:"线宽 0.25–1 pt；细于 0.25 pt 的线印刷出来可能看不见。"},
+      {icon:"pen", tone:"amber", title:"最小线宽", body:"线宽 0.25–1 pt；细于 0.25 pt 的线印刷出来可能看不见。"},
     ],
     rejects:[
       {p:"照片、显微图在印刷尺寸下不到 300 dpi，出来全是马赛克。", f:"先看像素：89 mm 宽按 300 dpi 至少要 1,052 像素。像素够只改 dpi 数值即可；不够就从原始数据重新导出——插值放大不会增加细节。"},
@@ -311,61 +300,6 @@ const JOURNALS = {
       {q:"初投稿需要高分辨率图片吗？", a:"不需要。Nature 明确说初投稿不需要高分辨率图片文件，交一个嵌好图的 PDF 或 Word 文件即可。"},
     ],
 
-    /* ===== 图注写法 ===== */
-    legendGuide:{
-      placement:"终稿的图注与图文件分开，作为文本文档的一部分，集中放在主参考文献列表之后，逐条排列。",
-      wordLimit:"每条通常不超过 250–300 词，要让人不看正文也能理解这张图。",
-      steps:[
-        {t:"标题句", d:"用一句话概括整幅图，不写具体数据，也不写方法。"},
-        {t:"分面板描述", d:"按 a、b、c 顺序说明每个面板展示了什么，用文字描述符号（如“红色空心三角”），而不是直接放符号。"},
-        {t:"定义缩写与符号", d:"首次出现的缩写、颜色、符号都在这里定义；符号说明尽量放图注而不是图上。"},
-        {t:"误差棒与统计", d:"说明误差棒是 s.d. 还是 s.e.m.、用了什么检验、给出精确 p 值。"},
-        {t:"样本量与比例尺", d:"给出 n 值和重复次数，标明比例尺的单位。"},
-      ],
-      noMethod:"如果论文有单独的 Methods 部分，图注里不要再写方法细节。",
-      example:"Figure 1 | Femtosecond laser peening increases surface hardness. a, Hardness profile through the treated layer (n = 5 independent samples). b, Residual stress versus depth; points are mean ± s.d. (n = 5). Two-sided Student's t-test, P = 0.008. Scale bar, 20 μm.",
-    },
-
-    /* ===== 图片完整性 ===== */
-    integrity:{
-      principle:"核心原则：图中任何特征都不得被增强、掩盖、移动、删除或凭空添加。",
-      allowed:[
-        "对整幅图、并对对照组同样地调整亮度/对比度，且不让任何数据消失。",
-        "为让表达更简洁而裁剪凝胶或图片，但在图注中说明。",
-        "做非线性调整（如 gamma 校正），在图注中明确标注。",
-      ],
-      forbidden:[
-        "用克隆、修复等工具修饰，或使用任何故意掩盖处理痕迹的功能。",
-        "只调整局部或单条带，或用偏向性阈值突出某一区域。",
-        "拼接不同时间、不同地点采集的图像，却不标注边界。",
-        "移动、删除、添加凝胶条带，或在不同面板复用同一图像。",
-      ],
-      extra:"生命科学论文需随终稿提交凝胶、western blot 的未处理原始图（发表在 Supplementary Information）；并在 Methods 中列出图像采集与处理软件、关键设置和处理操作。",
-    },
-
-    /* ===== 统计规范 ===== */
-    statGuide:[
-      {t:"样本量 n", d:"为每个组/条件给出精确 n（离散数字加单位）；n 不同时逐个报告，而不是写范围。"},
-      {t:"重复定义", d:"区分生物学重复与技术重复，说明重复次数，并明确 replicates 的含义。"},
-      {t:"检验方法", d:"在 Methods 写明检验名称、单/双侧、alpha 水平，以及选用理由（如正态性）。"},
-      {t:"检验统计量", d:"t 检验给出 t 值与自由度，ANOVA 给出 F 值与自由度。"},
-      {t:"精确 p 值", d:"显著与不显著都给精确 p 值（p < 0.001 除外），不要只写“显著”。"},
-      {t:"误差棒", d:"明确 ± 后是 s.d.、s.e.m. 还是置信区间；小样本更适合用范围而非标准误。"},
-    ],
-
-    /* ===== 投稿前自检清单 ===== */
-    checklist:[
-      "图宽符合 89 / 120–136 / 183 mm，整页高不超过 247 mm。",
-      "照片、显微图在最终尺寸下 ≥300 dpi，线稿保持矢量。",
-      "字体为 Helvetica/Arial，文字 5–7 pt，面板字母 8 pt 粗体。",
-      "最细的线宽不小于 0.25 pt。",
-      "文件为 TIFF/PSD/AI/EPS/PDF/PS 等接受格式，字体已嵌入。",
-      "颜色用 RGB，避免红绿、采用色盲友好配色。",
-      "显微图使用比例尺，而不是放大倍数。",
-      "图注含 n、统计检验、误差棒定义、缩写与比例尺单位。",
-      "无违规拼接或局部修饰，已保留未处理原始图。",
-      "Extended Data 图为 18×24 cm、仅 RGB、每张 ≤10 MB。",
-    ],
   },
 };
 
@@ -400,6 +334,8 @@ const ICON = {
   alert:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
   arrow:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
   arrowDown:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>',
+  chevronLeft:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+  chevronRight:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
 };
 
 /* ---------- 栏宽可视化：块画在 A4 纸框内，标注内置 ---------- */
@@ -452,54 +388,10 @@ function render(key){
 
   const specRows=j.specs.map(s=>`<tr><td class="k">${s.k}</td><td>${s.v}</td></tr>`).join("");
   const pxRows=j.pixels.map(p=>`<tr><td class="k">${p.w}</td><td class="pxnum">${p.d300.toLocaleString()} px</td><td class="pxnum">${p.d600.toLocaleString()} px</td></tr>`).join("");
-  const notes=j.notes.map(n=>`<div class="note t-${n.tone}${n.wide?' wide':''}"><span class="ic">${ICON[n.icon]}</span><div class="nt"><b>${n.title}</b><p>${n.body}</p></div></div>`).join("");
-  const rejects=j.rejects.map((r,i)=>`<div class="rcard"><span class="no">${i+1}</span><div class="rcard-inner"><div class="rcard-body"><div class="rcol prob"><span class="rlabel prob">${ICON.alert}问题</span><p>${r.p}</p></div><div class="rlink">${ICON.arrow}</div><div class="rcol fix"><span class="rlabel fix">${ICON.check}改法</span><p>${r.f}</p></div></div></div></div>`).join("");
+  const notes=j.notes.map(n=>`<div class="note t-${n.tone}"><span class="ic">${ICON[n.icon]}</span><div class="nt"><b>${n.title}</b><p>${n.body}</p></div></div>`).join("");
+  const slides=j.rejects.map((r,i)=>`<div class="car-slide${i===0?' active':''}"><div class="car-head"><span class="car-no">${i+1}</span><span class="car-count">${i+1} / ${j.rejects.length}</span></div><div class="rcard-body"><div class="rcol prob"><span class="rlabel prob">${ICON.alert}问题</span><p>${r.p}</p></div><div class="rlink">${ICON.arrow}</div><div class="rcol fix"><span class="rlabel fix">${ICON.check}改法</span><p>${r.f}</p></div></div></div>`).join("");
+  const dots=j.rejects.map((r,i)=>`<button type="button" class="car-dot${i===0?' active':''}" data-i="${i}" aria-label="第${i+1}条"></button>`).join("");
   const faqs=j.faqs.map(f=>`<details><summary>${f.q}${ICON.chev}</summary><div class="ans">${f.a}</div></details>`).join("");
-
-  // 图注写法
-  const legendSteps=j.legendGuide.steps.map((s,i)=>`<div class="lg-step"><span class="n">${i+1}</span><div class="tx"><b>${s.t}</b><div>${s.d}</div></div></div>`).join("");
-  const legendHtml=`
-    <div class="lg-bar"><b>放在哪里：</b>${j.legendGuide.placement}<br><b>字数：</b>${j.legendGuide.wordLimit}</div>
-    <div class="lg-steps">${legendSteps}</div>
-    <div class="lg-nomethod"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>${j.legendGuide.noMethod}</span></div>
-    <div class="lg-example"><span class="lab">示例图注（英文）</span><p>${j.legendGuide.example}</p></div>`;
-
-  // 图片完整性
-  const allowLi=j.integrity.allowed.map(t=>`<li>${t}</li>`).join("");
-  const denyLi=j.integrity.forbidden.map(t=>`<li>${t}</li>`).join("");
-  const integrityHtml=`
-    <div class="int-principle"><b>原则：</b>${j.integrity.principle}</div>
-    <div class="int-grid">
-      <div class="int-col allow"><h4><span class="ic">✓</span>可以这样做</h4><ul>${allowLi}</ul></div>
-      <div class="int-col deny"><h4><span class="ic">✕</span>不能这样做</h4><ul>${denyLi}</ul></div>
-    </div>
-    <div class="int-extra">${j.integrity.extra}</div>`;
-
-  // 统计规范
-  const statHtml=j.statGuide.map(s=>`<div class="stat-card"><b>${s.t}</b><p>${s.d}</p></div>`).join("");
-
-  // 投稿前自检清单
-  const checkItems=j.checklist.map((t,i)=>`
-    <label class="check-item" data-i="${i}">
-      <input type="checkbox" class="check-input" hidden>
-      <span class="check-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-      <span class="txt">${t}</span>
-    </label>`).join("");
-  const checkHtml=`
-    <div class="check-card">
-      <div class="check-head">
-        <span class="ct">投稿前图片自检</span>
-        <span class="meta-r"><span class="check-count" id="check-count">0 / ${j.checklist.length}</span><button type="button" class="check-reset" id="check-reset">重置</button></span>
-      </div>
-      <div class="check-progress"><i id="check-bar"></i></div>
-      <div class="check-list" id="check-list">${checkItems}</div>
-      <div class="check-finish" id="check-finish">全部检查项已完成，可以投稿了！</div>
-    </div>`;
-
-  const chips=ALL_JOURNALS.map(a=>{
-    if(a.available) return `<a class="jchip ${a.key===key?'active':''}" href="#/${a.key}">${a.label}</a>`;
-    return `<span class="jchip disabled">${a.lock?ICON.lock:''}${a.label}<span class="lock">${ICON.lock}</span></span>`;
-  }).join("");
 
   document.getElementById("app").innerHTML=`
   <div class="wrap">
@@ -548,32 +440,17 @@ function render(key){
 
     <section class="block">
       <h2 class="sec-title">常见退图原因和改法</h2>
-      <p class="sec-sub">对照自查，提前规避最容易被退回的问题。</p>
-      <div class="reject">${rejects}</div>
-    </section>
-
-    <section class="block">
-      <h2 class="sec-title">图注怎么写</h2>
-      <p class="sec-sub">终稿图注与图分开、集中放在参考文献之后，按下面的结构写。</p>
-      ${legendHtml}
-    </section>
-
-    <section class="block">
-      <h2 class="sec-title">图片完整性</h2>
-      <p class="sec-sub">图像处理有明确边界，对照“可以 / 不能”自查。</p>
-      ${integrityHtml}
-    </section>
-
-    <section class="block">
-      <h2 class="sec-title">统计与数据呈现</h2>
-      <p class="sec-sub">图里的统计信息，下面这些要素都要交代清楚。</p>
-      <div class="stat-grid">${statHtml}</div>
-    </section>
-
-    <section class="block">
-      <h2 class="sec-title">投稿前图片自检</h2>
-      <p class="sec-sub">逐项打勾，进度自动保存在本浏览器，下次打开仍在。</p>
-      ${checkHtml}
+      <p class="sec-sub">点击两侧箭头或下方圆点，逐条对照最容易被退回的问题。</p>
+      <div class="carousel">
+        <div class="car-box">
+          <div class="car-main">
+            <button type="button" class="car-nav" id="car-prev" aria-label="上一条">${ICON.chevronLeft}</button>
+            <div class="car-stage">${slides}</div>
+            <button type="button" class="car-nav" id="car-next" aria-label="下一条">${ICON.chevronRight}</button>
+          </div>
+          <div class="car-dots" id="car-dots">${dots}</div>
+        </div>
+      </div>
     </section>
 
     <section class="block">
@@ -581,58 +458,38 @@ function render(key){
       <div class="faq-wrap">${faqs}</div>
     </section>
 
-    <section class="block">
-      <h2 class="sec-title">其他期刊</h2>
-      <p class="sec-sub">更多期刊要求正在陆续上线。</p>
-      <div class="journals">${chips}</div>
-    </section>
   </div>`;
   window.scrollTo({top:0});
-  initChecklist(key);
+  initCarousel();
+  buildFooter(key);
 }
 
-/* ---------- 投稿前自检清单：状态写入 localStorage ---------- */
-function initChecklist(key){
-  const card=document.querySelector('.check-card');
-  if(!card||!JOURNALS[key].checklist) return;
-  const total=JOURNALS[key].checklist.length;
-  const storageKey='ai4s_check_'+key;
-  const read=()=>{ try{ return JSON.parse(localStorage.getItem(storageKey)||'[]'); }catch(e){ return []; } };
-  let state=read();
-  if(!Array.isArray(state)||state.length!==total) state=new Array(total).fill(false);
-
-  const items=card.querySelectorAll('.check-item');
-  const countEl=card.querySelector('#check-count');
-  const barEl=card.querySelector('#check-bar');
-  const finishEl=card.querySelector('#check-finish');
-
-  function refresh(){
-    const done=state.filter(Boolean).length;
-    countEl.textContent=done+' / '+total;
-    barEl.style.width=(done/total*100)+'%';
-    finishEl.classList.toggle('show',done===total);
+/* ---------- 退图轮播：箭头 + 圆点切换 ---------- */
+function initCarousel(){
+  const slides=document.querySelectorAll('.car-slide');
+  const dots=document.querySelectorAll('.car-dot');
+  if(!slides.length) return;
+  const total=slides.length;
+  let cur=0;
+  function show(i){
+    cur=(i+total)%total;
+    slides.forEach((s,idx)=>s.classList.toggle('active',idx===cur));
+    dots.forEach((d,idx)=>d.classList.toggle('active',idx===cur));
   }
-  function save(){ try{ localStorage.setItem(storageKey,JSON.stringify(state)); }catch(e){} }
+  document.getElementById('car-prev').addEventListener('click',()=>show(cur-1));
+  document.getElementById('car-next').addEventListener('click',()=>show(cur+1));
+  dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));
+  show(0);
+}
 
-  items.forEach((label,i)=>{
-    const input=label.querySelector('.check-input');
-    input.checked=!!state[i];
-    label.classList.toggle('done',!!state[i]);
-    input.addEventListener('change',()=>{
-      state[i]=input.checked;
-      label.classList.toggle('done',input.checked);
-      save(); refresh();
-    });
-  });
-
-  card.querySelector('#check-reset').addEventListener('click',()=>{
-    state=new Array(total).fill(false);
-    save();
-    items.forEach(label=>{ label.querySelector('.check-input').checked=false; label.classList.remove('done'); });
-    refresh();
-  });
-
-  refresh();
+/* ---------- 页脚期刊导航：可用为链接，未上线为禁用项 ---------- */
+function buildFooter(active){
+  const box=document.getElementById('foot-links');
+  if(!box) return;
+  box.innerHTML=ALL_JOURNALS.map(a=>{
+    if(a.available) return `<a href="#/${a.key}">${a.label}</a>`;
+    return `<span class="off">${ICON.lock}${a.label}</span>`;
+  }).join("");
 }
 
 /* ---------- 顶部下拉菜单 ---------- */
