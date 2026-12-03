@@ -1,0 +1,868 @@
+{
+  "nature": {
+    "key": "nature",
+    "name_zh": "Nature",
+    "name_en": "Nature",
+    "widths": [
+      {
+        "label": "单栏",
+        "min": 89.0,
+        "max": 89.0
+      },
+      {
+        "label": "1.5 栏",
+        "min": 120.0,
+        "max": 136.0
+      },
+      {
+        "label": "双栏",
+        "min": 183.0,
+        "max": 183.0
+      }
+    ],
+    "maxHeight": 247.0,
+    "resolution": {
+      "halftone": {
+        "min": 300,
+        "max": null
+      },
+      "grayscale": null,
+      "combination": null,
+      "line_art": null,
+      "vector_preferred": true,
+      "note": "线稿与文字保持矢量、不要栅格化；官方图片指南建议导出图像 ≥450 dpi。"
+    },
+    "file_formats": [
+      "TIFF",
+      "PSD",
+      "AI",
+      "EPS",
+      "PDF",
+      "PS"
+    ],
+    "color_mode": "推荐 RGB，也接受 CMYK",
+    "fonts": [
+      "Helvetica",
+      "Arial"
+    ],
+    "font_size": {
+      "min": 5.0,
+      "max": 7.0
+    },
+    "min_line_width_pt": 0.25,
+    "max_file_size_mb": null,
+    "panel_label": {
+      "case": "lower",
+      "bold": true,
+      "parenthesized": false,
+      "note": "8 pt 正体小写，不用斜体。"
+    },
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/nature",
+    "notes": "初投稿交一个 PDF 或 Word 即可，建议宽 90/180 mm、高 ≤170 mm；Extended Data 图限 18×24 cm、仅 RGB、每张 ≤10 MB；线宽 0.25–1 pt。",
+    "pixels": [
+      {
+        "w": "单栏 · 89 mm",
+        "d300": 1052,
+        "d600": 2103
+      },
+      {
+        "w": "1.5 栏 · 120 mm",
+        "d300": 1418,
+        "d600": 2835
+      },
+      {
+        "w": "1.5 栏 · 136 mm",
+        "d300": 1607,
+        "d600": 3213
+      },
+      {
+        "w": "双栏 · 183 mm",
+        "d300": 2162,
+        "d600": 4323
+      }
+    ]
+  },
+  "science": {
+    "key": "science",
+    "name_zh": "Science",
+    "name_en": "Science",
+    "widths": [
+      {
+        "label": "单栏",
+        "min": 57.0,
+        "max": 57.0
+      },
+      {
+        "label": "双栏",
+        "min": 121.0,
+        "max": 121.0
+      },
+      {
+        "label": "最大宽度",
+        "min": 184.0,
+        "max": 184.0
+      }
+    ],
+    "maxHeight": null,
+    "resolution": {
+      "halftone": {
+        "min": 300,
+        "max": null
+      },
+      "grayscale": null,
+      "combination": null,
+      "line_art": {
+        "min": 300,
+        "max": null
+      },
+      "vector_preferred": true,
+      "note": "三栏版式，无 1.5 栏；位图线稿 ≥300 且越高越好，最好矢量；禁止插值放大。"
+    },
+    "file_formats": [
+      "PDF",
+      "EPS",
+      "AI",
+      "TIFF"
+    ],
+    "color_mode": null,
+    "fonts": [
+      "Helvetica"
+    ],
+    "font_size": {
+      "min": 5.0,
+      "max": null
+    },
+    "min_line_width_pt": 0.5,
+    "max_file_size_mb": null,
+    "panel_label": {
+      "case": "upper",
+      "bold": true,
+      "parenthesized": false,
+      "note": "10 pt 粗体，放左上角。"
+    },
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/science",
+    "notes": "修改稿不收 Word / PowerPoint 内的图：矢量交 PDF/EPS/AI，位图交 TIFF，混合图交 PDF/EPS；符号至少 6 pt。",
+    "pixels": [
+      {
+        "w": "单栏 · 57 mm",
+        "d300": 674,
+        "d600": 1347
+      },
+      {
+        "w": "双栏 · 121 mm",
+        "d300": 1430,
+        "d600": 2859
+      },
+      {
+        "w": "最大宽度 · 184 mm",
+        "d300": 2174,
+        "d600": 4347
+      }
+    ]
+  },
+  "cell": {
+    "key": "cell",
+    "name_zh": "Cell Press（研究论文）",
+    "name_en": "Cell Press",
+    "widths": [
+      {
+        "label": "单栏",
+        "min": 85.0,
+        "max": 85.0
+      },
+      {
+        "label": "1.5 栏",
+        "min": 114.0,
+        "max": 114.0
+      },
+      {
+        "label": "双栏",
+        "min": 174.0,
+        "max": 174.0
+      }
+    ],
+    "maxHeight": 200.0,
+    "resolution": {
+      "halftone": {
+        "min": 300,
+        "max": null
+      },
+      "grayscale": {
+        "min": 500,
+        "max": null
+      },
+      "combination": null,
+      "line_art": {
+        "min": 1000,
+        "max": null
+      },
+      "vector_preferred": false,
+      "note": "彩色 / 灰度图 ≥300，黑白位图 ≥500，线稿 ≥1000。"
+    },
+    "file_formats": [
+      "TIFF",
+      "PDF",
+      "EPS",
+      "JPEG",
+      "PSD",
+      "PNG"
+    ],
+    "color_mode": "RGB",
+    "fonts": [
+      "Arial"
+    ],
+    "font_size": {
+      "min": 6.0,
+      "max": 8.0
+    },
+    "min_line_width_pt": 0.5,
+    "max_file_size_mb": 20,
+    "panel_label": {
+      "case": "upper",
+      "bold": false,
+      "parenthesized": false,
+      "note": "大写字母 A、B、C。"
+    },
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/cell-press",
+    "notes": "终稿要求，初投稿 / 审稿阶段不适用；最大尺寸 6.5×8 英寸（165×203 mm）；字体与图像均需嵌入；线宽 0.5–1.5 pt；各面板不要拆成单独文件。",
+    "pixels": [
+      {
+        "w": "单栏 · 85 mm",
+        "d300": 1004,
+        "d600": 2008
+      },
+      {
+        "w": "1.5 栏 · 114 mm",
+        "d300": 1347,
+        "d600": 2693
+      },
+      {
+        "w": "双栏 · 174 mm",
+        "d300": 2056,
+        "d600": 4111
+      }
+    ]
+  },
+  "pnas": {
+    "key": "pnas",
+    "name_zh": "PNAS",
+    "name_en": "Proceedings of the National Academy of Sciences",
+    "widths": [
+      {
+        "label": "单栏",
+        "min": 87.0,
+        "max": 87.0
+      },
+      {
+        "label": "1.5 栏",
+        "min": 114.0,
+        "max": 114.0
+      },
+      {
+        "label": "双栏",
+        "min": 178.0,
+        "max": 178.0
+      }
+    ],
+    "maxHeight": 225.0,
+    "resolution": {
+      "halftone": {
+        "min": 300,
+        "max": null
+      },
+      "grayscale": null,
+      "combination": {
+        "min": 600,
+        "max": 900
+      },
+      "line_art": {
+        "min": 1000,
+        "max": 1200
+      },
+      "vector_preferred": false,
+      "note": "照片 300，混合 600–900，线稿 1000–1200 ppi。"
+    },
+    "file_formats": [
+      "TIFF",
+      "EPS",
+      "PDF"
+    ],
+    "color_mode": "RGB（保留原始 RGB）",
+    "fonts": [
+      "Arial",
+      "Helvetica",
+      "Times New Roman",
+      "Symbol"
+    ],
+    "font_size": {
+      "min": 6.0,
+      "max": 12.0
+    },
+    "min_line_width_pt": 0.25,
+    "max_file_size_mb": null,
+    "panel_label": null,
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/pnas",
+    "notes": "初投稿不限格式，接收后才需满足；TIFF 用 LZW 压缩、不要 JPEG 压缩；所有字体嵌入。",
+    "pixels": [
+      {
+        "w": "单栏 · 87 mm",
+        "d300": 1028,
+        "d600": 2056
+      },
+      {
+        "w": "1.5 栏 · 114 mm",
+        "d300": 1347,
+        "d600": 2693
+      },
+      {
+        "w": "双栏 · 178 mm",
+        "d300": 2103,
+        "d600": 4205
+      }
+    ]
+  },
+  "ieee": {
+    "key": "ieee",
+    "name_zh": "IEEE 期刊",
+    "name_en": "IEEE Journals",
+    "widths": [
+      {
+        "label": "单栏",
+        "min": 88.9,
+        "max": 88.9
+      },
+      {
+        "label": "双栏",
+        "min": 182.0,
+        "max": 182.0
+      }
+    ],
+    "maxHeight": 220.0,
+    "resolution": {
+      "halftone": {
+        "min": 300,
+        "max": null
+      },
+      "grayscale": null,
+      "combination": null,
+      "line_art": {
+        "min": 600,
+        "max": null
+      },
+      "vector_preferred": false,
+      "note": "彩色 / 灰度图 >300，黑白线稿 >600。"
+    },
+    "file_formats": [
+      "PS",
+      "EPS",
+      "PDF",
+      "PNG",
+      "TIFF"
+    ],
+    "color_mode": null,
+    "fonts": [
+      "Helvetica",
+      "Times New Roman",
+      "Arial",
+      "Cambria",
+      "Symbol"
+    ],
+    "font_size": {
+      "min": 9.0,
+      "max": 10.0
+    },
+    "min_line_width_pt": null,
+    "max_file_size_mb": null,
+    "panel_label": null,
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/ieee",
+    "notes": "不收 VSD、GIF、BMP；JPEG 仅用于作者照片；嵌入字体或把文字转曲；最大不超过 182×220 mm。",
+    "pixels": [
+      {
+        "w": "单栏 · 88.9 mm",
+        "d300": 1051,
+        "d600": 2101
+      },
+      {
+        "w": "双栏 · 182 mm",
+        "d300": 2150,
+        "d600": 4300
+      }
+    ]
+  },
+  "elsevier": {
+    "key": "elsevier",
+    "name_zh": "Elsevier（通用指南）",
+    "name_en": "Elsevier",
+    "widths": [
+      {
+        "label": "单栏",
+        "min": 90.0,
+        "max": 90.0
+      },
+      {
+        "label": "1.5 栏",
+        "min": 140.0,
+        "max": 140.0
+      },
+      {
+        "label": "双栏",
+        "min": 190.0,
+        "max": 190.0
+      }
+    ],
+    "maxHeight": null,
+    "resolution": {
+      "halftone": {
+        "min": 300,
+        "max": null
+      },
+      "grayscale": null,
+      "combination": {
+        "min": 500,
+        "max": null
+      },
+      "line_art": {
+        "min": 1000,
+        "max": null
+      },
+      "vector_preferred": false,
+      "note": "照片 300，混合 500，线稿 1000。"
+    },
+    "file_formats": [
+      "EPS",
+      "PDF",
+      "TIFF",
+      "JPEG"
+    ],
+    "color_mode": "优先 RGB（期刊另有规定除外）",
+    "fonts": [
+      "Arial",
+      "Helvetica",
+      "Courier New",
+      "Symbol",
+      "Times New Roman"
+    ],
+    "font_size": {
+      "min": 7.0,
+      "max": null
+    },
+    "min_line_width_pt": 0.25,
+    "max_file_size_mb": 10,
+    "panel_label": null,
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/elsevier",
+    "notes": "不接受 PNG；也收 Office 文件；正文约 7 pt、上下标 ≥6 pt；线宽 0.25 pt（绝对最小 0.1）；图多时每张 ≤7 MB；最小图宽 30 mm。",
+    "pixels": [
+      {
+        "w": "单栏 · 90 mm",
+        "d300": 1063,
+        "d600": 2126
+      },
+      {
+        "w": "1.5 栏 · 140 mm",
+        "d300": 1654,
+        "d600": 3308
+      },
+      {
+        "w": "双栏 · 190 mm",
+        "d300": 2245,
+        "d600": 4489
+      }
+    ]
+  },
+  "springer": {
+    "key": "springer",
+    "name_zh": "Springer（Springer Nature）",
+    "name_en": "Springer Nature",
+    "widths": [
+      {
+        "label": "最小宽度",
+        "min": 39.0,
+        "max": 39.0
+      },
+      {
+        "label": "单栏",
+        "min": 84.0,
+        "max": 84.0
+      },
+      {
+        "label": "1.5 栏",
+        "min": 129.0,
+        "max": 129.0
+      },
+      {
+        "label": "双栏",
+        "min": 174.0,
+        "max": 174.0
+      }
+    ],
+    "maxHeight": 234.0,
+    "resolution": {
+      "halftone": {
+        "min": 300,
+        "max": null
+      },
+      "grayscale": null,
+      "combination": {
+        "min": 600,
+        "max": null
+      },
+      "line_art": {
+        "min": 1200,
+        "max": null
+      },
+      "vector_preferred": false,
+      "note": "照片 300，混合 600，线稿 1200。"
+    },
+    "file_formats": [
+      "EPS",
+      "TIFF"
+    ],
+    "color_mode": "RGB，每通道 8 位",
+    "fonts": [
+      "Helvetica",
+      "Arial"
+    ],
+    "font_size": {
+      "min": 8.0,
+      "max": 12.0
+    },
+    "min_line_width_pt": 0.3,
+    "max_file_size_mb": null,
+    "panel_label": {
+      "case": "lower",
+      "bold": false,
+      "parenthesized": false,
+      "note": "小写 a、b、c。"
+    },
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/springer-nature",
+    "notes": "矢量首选 EPS、照片用 TIFF，也接受 Office；线宽至少 0.1 mm（0.3 pt）；全图字号统一，图内不放标题与图注；书型期刊用 80/122 mm。",
+    "pixels": [
+      {
+        "w": "最小宽度 · 39 mm",
+        "d300": 461,
+        "d600": 922
+      },
+      {
+        "w": "单栏 · 84 mm",
+        "d300": 993,
+        "d600": 1985
+      },
+      {
+        "w": "1.5 栏 · 129 mm",
+        "d300": 1524,
+        "d600": 3048
+      },
+      {
+        "w": "双栏 · 174 mm",
+        "d300": 2056,
+        "d600": 4111
+      }
+    ]
+  },
+  "wiley": {
+    "key": "wiley",
+    "name_zh": "Wiley",
+    "name_en": "Wiley",
+    "widths": [
+      {
+        "label": "最小宽度",
+        "min": 80.0,
+        "max": 80.0
+      },
+      {
+        "label": "最大宽度",
+        "min": 180.0,
+        "max": 180.0
+      }
+    ],
+    "maxHeight": null,
+    "resolution": {
+      "halftone": {
+        "min": 300,
+        "max": null
+      },
+      "grayscale": null,
+      "combination": {
+        "min": 600,
+        "max": null
+      },
+      "line_art": {
+        "min": 600,
+        "max": null
+      },
+      "vector_preferred": false,
+      "note": "给的是宽度区间而非单 / 双栏；线稿与混合图均按 600。"
+    },
+    "file_formats": [
+      "PDF",
+      "PNG",
+      "TIFF"
+    ],
+    "color_mode": null,
+    "fonts": [],
+    "font_size": null,
+    "min_line_width_pt": null,
+    "max_file_size_mb": 10,
+    "panel_label": null,
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/wiley",
+    "notes": "线稿首选 PDF，图像用 PNG/TIFF；画布至少 80 mm 或 1800 px；每张 <10 MB，整包 <500 MB；期刊具体规定优先。",
+    "pixels": [
+      {
+        "w": "最小宽度 · 80 mm",
+        "d300": 945,
+        "d600": 1890
+      },
+      {
+        "w": "最大宽度 · 180 mm",
+        "d300": 2126,
+        "d600": 4252
+      }
+    ]
+  },
+  "plos": {
+    "key": "plos",
+    "name_zh": "PLOS ONE",
+    "name_en": "PLOS ONE",
+    "widths": [
+      {
+        "label": "最小宽度",
+        "min": 66.8,
+        "max": 66.8
+      },
+      {
+        "label": "正文栏宽",
+        "min": 132.0,
+        "max": 132.0
+      },
+      {
+        "label": "最大宽度",
+        "min": 190.5,
+        "max": 190.5
+      }
+    ],
+    "maxHeight": 222.3,
+    "resolution": {
+      "halftone": {
+        "min": 300,
+        "max": 600
+      },
+      "grayscale": null,
+      "combination": null,
+      "line_art": null,
+      "vector_preferred": false,
+      "note": "所有图 300–600 dpi；小字多的多面板建议 600。"
+    },
+    "file_formats": [
+      "TIFF",
+      "EPS"
+    ],
+    "color_mode": "RGB（每通道 8 位）或灰度",
+    "fonts": [
+      "Arial",
+      "Times New Roman",
+      "Symbol"
+    ],
+    "font_size": {
+      "min": 8.0,
+      "max": 12.0
+    },
+    "min_line_width_pt": null,
+    "max_file_size_mb": 10,
+    "panel_label": {
+      "case": "either",
+      "bold": false,
+      "parenthesized": true,
+      "note": "(A) 或 (a)。"
+    },
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/plos-one",
+    "notes": "只收 TIFF 或 EPS，不收 LaTeX 生成的 EPS；TIFF 拼合图层、LZW 压缩、去 alpha；高度不含图注；宽度 ≤132 mm 才能放进正文栏。",
+    "pixels": [
+      {
+        "w": "最小宽度 · 66.8 mm",
+        "d300": 789,
+        "d600": 1578
+      },
+      {
+        "w": "正文栏宽 · 132 mm",
+        "d300": 1560,
+        "d600": 3119
+      },
+      {
+        "w": "最大宽度 · 190.5 mm",
+        "d300": 2250,
+        "d600": 4500
+      }
+    ]
+  },
+  "frontiers": {
+    "key": "frontiers",
+    "name_zh": "Frontiers",
+    "name_en": "Frontiers Media",
+    "widths": [
+      {
+        "label": "单栏",
+        "min": 85.0,
+        "max": 85.0
+      },
+      {
+        "label": "双栏",
+        "min": 180.0,
+        "max": 180.0
+      }
+    ],
+    "maxHeight": null,
+    "resolution": {
+      "halftone": {
+        "min": 300,
+        "max": null
+      },
+      "grayscale": null,
+      "combination": null,
+      "line_art": null,
+      "vector_preferred": false,
+      "note": "所有图按最终尺寸 300 dpi。"
+    },
+    "file_formats": [
+      "TIFF",
+      "JPEG",
+      "EPS"
+    ],
+    "color_mode": "RGB",
+    "fonts": [],
+    "font_size": {
+      "min": 8.0,
+      "max": null
+    },
+    "min_line_width_pt": null,
+    "max_file_size_mb": null,
+    "panel_label": {
+      "case": "upper",
+      "bold": false,
+      "parenthesized": true,
+      "note": "(A)、(B)、(C)，不要压在图像上。"
+    },
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/frontiers",
+    "notes": "EPS 在接收后提交；单张图不超过一页；建议放大到 150% 检查发虚 / 锯齿。",
+    "pixels": [
+      {
+        "w": "单栏 · 85 mm",
+        "d300": 1004,
+        "d600": 2008
+      },
+      {
+        "w": "双栏 · 180 mm",
+        "d300": 2126,
+        "d600": 4252
+      }
+    ]
+  },
+  "mdpi": {
+    "key": "mdpi",
+    "name_zh": "MDPI",
+    "name_en": "MDPI",
+    "widths": [],
+    "maxHeight": null,
+    "resolution": {
+      "halftone": {
+        "min": 600,
+        "max": null
+      },
+      "grayscale": null,
+      "combination": null,
+      "line_art": null,
+      "vector_preferred": false,
+      "note": "指南未写栏宽，不区分图类型，建议最低 600 dpi。"
+    },
+    "file_formats": [
+      "TIFF",
+      "JPEG",
+      "PNG"
+    ],
+    "color_mode": "RGB，每通道 8 位",
+    "fonts": [],
+    "font_size": null,
+    "min_line_width_pt": null,
+    "max_file_size_mb": null,
+    "panel_label": {
+      "case": "either",
+      "bold": false,
+      "parenthesized": false,
+      "note": "a/b/c/d 或 A/B/C，不要写“左图 / 右图”。"
+    },
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/mdpi",
+    "notes": "常见格式均可、最终统一以 TIFF 发表；所有字体必须嵌入；数字用 3.7×10⁵ 而非 3.7e5，小数点用点；图内无水印或引用编号。",
+    "pixels": []
+  },
+  "acs": {
+    "key": "acs",
+    "name_zh": "ACS（JACS）",
+    "name_en": "American Chemical Society",
+    "widths": [
+      {
+        "label": "单栏",
+        "min": 84.7,
+        "max": 84.7
+      },
+      {
+        "label": "双栏",
+        "min": 105.8,
+        "max": 177.8
+      }
+    ],
+    "maxHeight": 232.8,
+    "resolution": {
+      "halftone": {
+        "min": 300,
+        "max": null
+      },
+      "grayscale": {
+        "min": 600,
+        "max": null
+      },
+      "combination": null,
+      "line_art": {
+        "min": 1200,
+        "max": null
+      },
+      "vector_preferred": false,
+      "note": "彩图 300，灰度 600，黑白线稿 1200。"
+    },
+    "file_formats": [
+      "TIFF",
+      "JPEG",
+      "PNG",
+      "EPS"
+    ],
+    "color_mode": null,
+    "fonts": [
+      "Helvetica",
+      "Arial"
+    ],
+    "font_size": {
+      "min": 4.5,
+      "max": null
+    },
+    "min_line_width_pt": 0.5,
+    "max_file_size_mb": null,
+    "panel_label": null,
+    "source_url": "https://scifig.org/zh/journal-figure-requirements/acs",
+    "notes": "数字来自 JACS 须知，多数 ACS 期刊参照；最大高度 660 pt（含图注）；线宽 ≥0.5 pt；不能只用颜色区分信息；计划黑白印刷的图不交彩色文件。",
+    "pixels": [
+      {
+        "w": "单栏 · 84.7 mm",
+        "d300": 1001,
+        "d600": 2001
+      },
+      {
+        "w": "双栏 · 105.8 mm",
+        "d300": 1250,
+        "d600": 2500
+      },
+      {
+        "w": "双栏 · 177.8 mm",
+        "d300": 2101,
+        "d600": 4201
+      }
+    ]
+  }
+}
