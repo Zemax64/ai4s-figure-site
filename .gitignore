@@ -11,3 +11,7 @@ _build/*.py
 _build/*.ps1
 _build/*.html
 _build/*.json
+_build/*.txt
+_build/*_md
+_build/org_clone/
+_build/yuankong_backup/
