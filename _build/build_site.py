@@ -428,8 +428,8 @@ def main() -> None:
 
     # ---- 5. 标题与描述改为通用 ----
     html = html.replace(
-        "<title>Nature 投稿图片要求 · AI4S Figure</title>",
-        "<title>期刊投稿图片要求 · AI4S Figure</title>",
+        "<title>Nature 投稿图片要求 · AI4S-Figure</title>",
+        "<title>期刊投稿图片要求 · AI4S-Figure</title>",
     )
     html = re.sub(
         r'<meta name="description" content="[^"]*" />',
@@ -478,9 +478,9 @@ def main() -> None:
     html = html.replace(old_px, new_px, 1)
 
     # ---- 8. render() 里同步 meta description + 数据来源链接 ----
-    old_title = '  document.title=`${j.name} 投稿图片要求 · AI4S Figure`;'
+    old_title = '  document.title=`${j.name} 投稿图片要求 · AI4S-Figure`;'
     new_title = (
-        '  document.title=`${j.name} 投稿图片要求 · AI4S Figure`;\n'
+        '  document.title=`${j.name} 投稿图片要求 · AI4S-Figure`;\n'
         '  document.querySelector(\'meta[name="description"]\').content='
         '`${j.name} 投稿图片要求：栏宽、最大高度、分辨率、字体、格式与像素换算。`;'
     )
